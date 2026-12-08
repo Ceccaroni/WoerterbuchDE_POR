@@ -1,6 +1,7 @@
 import { wb_speak } from './snippets/woerterbuch-cc616ae3868c7f88/inline0.js';
 import * as import1 from "./snippets/woerterbuch-cc616ae3868c7f88/inline0.js"
 import * as import2 from "./snippets/woerterbuch-cc616ae3868c7f88/inline0.js"
+import * as import3 from "./snippets/woerterbuch-cc616ae3868c7f88/inline0.js"
 
 
 export function start() {
@@ -1132,7 +1133,7 @@ function __wbg_get_imports() {
         __wbg_viewport_cdae9e8b2f33343d: function(arg0, arg1, arg2, arg3, arg4) {
             arg0.viewport(arg1, arg2, arg3, arg4);
         },
-        __wbg_wb_speak_182f986ee224121c: function(arg0, arg1, arg2) {
+        __wbg_wb_speak_fb7f09fe0fabc0b6: function(arg0, arg1, arg2) {
             const ret = wb_speak(getStringFromWasm0(arg0, arg1), arg2);
             return ret;
         },
@@ -1153,22 +1154,22 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 369, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 375, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h9f48131cceb3d622);
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Array<any>")], shim_idx: 161, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Array<any>")], shim_idx: 167, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h24e4b365583b3180);
             return ret;
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Event")], shim_idx: 161, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Event")], shim_idx: 167, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h24e4b365583b3180_3);
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 163, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 169, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h16d5cadea185db0e);
             return ret;
         },
@@ -1226,6 +1227,7 @@ function __wbg_get_imports() {
         "./woerterbuch_bg.js": import0,
         "./snippets/woerterbuch-cc616ae3868c7f88/inline0.js": import1,
         "./snippets/woerterbuch-cc616ae3868c7f88/inline0.js": import2,
+        "./snippets/woerterbuch-cc616ae3868c7f88/inline0.js": import3,
     };
 }
 

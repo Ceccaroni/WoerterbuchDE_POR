@@ -1,5 +1,5 @@
 // Speichert die ganze App im Gerät, damit sie ohne Internet läuft. (automatisch erzeugt von build-web.sh)
-const CACHE = 'woerterbuch-e27ec4cfbc';
+const CACHE = 'woerterbuch-35038f60e9';
 const FILES = [
     './',
     './apple-touch-icon.png',

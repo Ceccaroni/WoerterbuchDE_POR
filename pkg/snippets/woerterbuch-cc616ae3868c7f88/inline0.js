@@ -17,3 +17,14 @@ export function wb_speak(text, rate) {
 }
 export function wb_now_ms() { return Date.now(); }
 export function wb_tz_offset_min() { return new Date().getTimezoneOffset(); }
+// Aufwecken des iPads: Die Seite wird wieder sichtbar.
+let wbWake = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    wbWake = true;
+    // sofort neu zeichnen lassen, damit die Sperre gleich erscheint
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 0);
+  }
+});
+window.addEventListener('pageshow', () => { wbWake = true; });
+export function wb_take_wake() { const w = wbWake; wbWake = false; return w; }
