@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Mein Wörterbuch</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wörterbuch">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <style>
+    html { touch-action: manipulation; }
+    html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+                 background: #F6F3EC; -webkit-user-select: none; user-select: none;
+                 -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+                 overscroll-behavior: none; }
+    canvas#wb_canvas { position: absolute; top: env(safe-area-inset-top, 0); left: 0;
+                       width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); display: block; outline: none; }
+    #wb_loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+                  font: 22px -apple-system, Helvetica, sans-serif; color: #5F6675; text-align: center; padding: 24px; }
+    #wb_loading.fertig { display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="wb_canvas"></canvas>
+  <div id="wb_loading">Mein Wörterbuch wird geladen …<br>O meu dicionário está a carregar …</div>
+  <script>
+    // Offline: alle Dateien im Gerät speichern (Service Worker).
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+    // iPad: Die Sprachausgabe muss einmal durch eine Berührung freigeschaltet werden.
+    (function () {
+      var unlocked = false;
+      function unlock() {
+        if (unlocked || !('speechSynthesis' in window)) return;
+        unlocked = true;
+        try {
+          var u = new SpeechSynthesisUtterance(' ');
+          u.volume = 0; u.lang = 'de-DE';
+          window.speechSynthesis.speak(u);
+          window.speechSynthesis.getVoices();
+        } catch (e) {}
+      }
+      document.addEventListener('touchend', unlock, { passive: true });
+      document.addEventListener('pointerup', unlock, { passive: true });
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); };
+      }
+    })();
+  </script>
+  <script type="module">
+    import init from './pkg/woerterbuch.js';
+    init();
+  </script>
+</body>
+</html>
